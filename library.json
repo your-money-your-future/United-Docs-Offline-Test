@@ -1,0 +1,13 @@
+{
+  "version": "1",
+  "documents": [
+    {
+      "id": "a",
+      "file": "template-a.pdf"
+    },
+    {
+      "id": "b",
+      "file": "template-b.pdf"
+    }
+  ]
+}

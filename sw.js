@@ -1,0 +1,11 @@
+const SHELL='offline-test-shell-v1', ROOT=new URL('./',self.location.href), LIB='offline-test-library';
+const core=['./','index.html','app.js','manifest.webmanifest','icon.svg'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(core)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;
+if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.open(SHELL).then(c=>c.match('./'))));return;}
+if(core.some(p=>new URL(p,ROOT).href===u.href)){e.respondWith(caches.open(SHELL).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));}});
+async function syncLibrary(){const response=await fetch(new URL('library.json',ROOT),{cache:'no-store'});if(!response.ok)throw Error('Manifest HTTP '+response.status);const m=await response.json();if(!/^[a-zA-Z0-9.-]+$/.test(m.version)||m.documents.length!==2||!['a','b'].every(id=>m.documents.some(d=>d.id===id)))throw Error('Invalid manifest');
+const files=await Promise.all(m.documents.map(async d=>{if(!/^[a-zA-Z0-9.-]+\.pdf$/.test(d.file))throw Error('Invalid file');let r=await fetch(new URL(d.file,ROOT),{cache:'no-store'});if(!r.ok)throw Error('PDF HTTP '+r.status);let t=await r.text();if(!t.startsWith('%PDF-')||!t.includes('[NUMBER__________]')||!t.includes('[NAME__________________________]')||!t.includes('%%EOF'))throw Error('PDF validation failed');return {id:d.id,text:t}}));const c=await caches.open(LIB);await c.put(new URL('local-library.json',ROOT),new Response(JSON.stringify({version:m.version,files,synced:new Date().toISOString()})));return m.version;}
+self.addEventListener('message',e=>{if(e.data==='sync-library'){const p=syncLibrary().then(version=>e.ports[0].postMessage({ok:true,version})).catch(err=>e.ports[0].postMessage({ok:false,error:String(err)}));e.waitUntil(p);}});
+self.addEventListener('periodicsync',e=>{if(e.tag==='check-library')e.waitUntil(syncLibrary());});

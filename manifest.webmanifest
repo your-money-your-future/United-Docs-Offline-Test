@@ -1,0 +1,18 @@
+{
+  "name": "United Docs Offline Test",
+  "short_name": "Docs Offline Test",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf2f4",
+  "theme_color": "#123a4b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# United Docs Offline Test
+Synthetic PDF templates only. No member data, Salesforce, OneDrive, analytics, or uploads. Test install, offline launch, cache retention, PDF preview and version sync. The fixed-width synthetic PDF substitution is a compatibility check, not the production PDF mapping engine. To test a real library revision, publish changed PDFs and update library.json version. Background periodic sync is browser controlled.
