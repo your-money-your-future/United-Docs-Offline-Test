@@ -1,13 +1,13 @@
 {
-  "version": "1",
+  "version": "2",
   "documents": [
     {
       "id": "a",
-      "file": "template-a.pdf"
+      "file": "template-a-v2.pdf"
     },
     {
       "id": "b",
-      "file": "template-b.pdf"
+      "file": "template-b-v2.pdf"
     }
   ]
 }
