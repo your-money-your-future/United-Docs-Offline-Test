@@ -1,4 +1,4 @@
-const SHELL='offline-test-shell-v1', ROOT=new URL('./',self.location.href), LIB='offline-test-library';
+const SHELL='offline-test-shell-v2', ROOT=new URL('./',self.location.href), LIB='offline-test-library';
 const core=['./','index.html','app.js','manifest.webmanifest','icon.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(SHELL).then(c=>c.addAll(core)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
